@@ -42,7 +42,7 @@ function closeMobileMenu() {
         </router-link>
 
         <router-link
-          to="/#projetos"
+          to="/projetos"
           class="transition-colors hover:text-brand-aqua py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-aqua hover:after:w-full after:transition-all"
         >
           Nossos Projetos
@@ -112,7 +112,7 @@ function closeMobileMenu() {
         </router-link>
 
         <router-link
-          to="/#projetos"
+          to="/projetos"
           @click="closeMobileMenu"
           class="text-base font-bold text-brand-navy hover:text-brand-aqua py-2 transition-colors border-b border-gray-100/60"
         >

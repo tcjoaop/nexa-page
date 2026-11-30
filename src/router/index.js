@@ -34,6 +34,12 @@ const router = createRouter({
       component: () => import('../views/HistoryView.vue'),
     },
     {
+      // Página Nossos Projetos
+      path: '/projetos',
+      name: 'projects',
+      component: () => import('../views/ProjectsView.vue'),
+    },
+    {
       // Página de Parcerias Institucionais & Corporativas
       path: '/parcerias',
       name: 'partnerships',
