@@ -26,13 +26,6 @@ function submitForm() {
       
       <!-- HERO DA PÁGINA DE PARCERIAS -->
       <section class="relative bg-gradient-to-b from-brand-aqua via-brand-turquoise to-brand-navy text-white py-16 md:py-24 px-6 overflow-hidden">
-        <!-- Detalhe Geométrico Oficial Nexa -->
-        <div class="absolute -top-12 -right-12 w-64 h-64 md:w-96 md:h-96 text-brand-white/10 pointer-events-none">
-          <svg class="w-full h-full" fill="currentColor" viewBox="0 0 300 240">
-            <polygon points="0,0 280,30 210,130 140,80 80,180 0,220" />
-          </svg>
-        </div>
-
         <div class="max-w-5xl mx-auto relative z-10 text-center">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider text-brand-lime mb-5">
             <span class="w-2 h-2 rounded-full bg-brand-lime"></span>

@@ -6,19 +6,20 @@ import { BRAZIL_STATES } from '@/statesData.js'
 const router = useRouter()
 const states = ref(BRAZIL_STATES)
 
-// Estado padrão em destaque: São Paulo
-const selectedState = ref(states.value.find(s => s.uf === 'SP') || states.value[0])
+const hoveredState = ref(null)
 
 const activeCount = computed(() => states.value.filter(s => s.status === 'ATIVO').length)
 const expandingCount = computed(() => states.value.filter(s => s.status === 'EXPANSAO').length)
-const inactiveCount = computed(() => states.value.filter(s => s.status === 'INATIVO').length)
 
 function hoverState(state) {
-  selectedState.value = state
+  hoveredState.value = state
+}
+
+function clearHover() {
+  hoveredState.value = null
 }
 
 function navigateToState(state) {
-  selectedState.value = state
   const targetRoute = `/${state.uf.toLowerCase()}`
   router.push(targetRoute)
 }
@@ -51,8 +52,8 @@ function statusLabel(status) {
       <!-- Card Principal do Mapa Interativo com Tokens Oficiais da Marca -->
       <div class="w-full bg-brand-white rounded-2xl border border-brand-navy/10 shadow-xl overflow-hidden flex flex-col">
         
-        <!-- Barra Superior do Card: Status & Estado sob Foco -->
-        <div class="px-5 py-4 md:px-8 md:py-5 border-b border-brand-navy/10 bg-gray-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <!-- Barra Superior do Card: Status & Estado sob Foco (apenas no hover) -->
+        <div class="px-5 py-4 md:px-8 md:py-5 min-h-[76px] border-b border-brand-navy/10 bg-gray-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           
           <!-- Indicadores em Pílulas -->
           <div class="flex items-center gap-4 sm:gap-6 flex-wrap text-xs md:text-sm">
@@ -66,38 +67,36 @@ function statusLabel(status) {
             </div>
             <div class="flex items-center gap-2">
               <span class="w-3.5 h-3.5 rounded-full bg-gray-200 border border-gray-300"></span>
-              <span class="text-brand-navy/80"><strong class="text-brand-navy font-bold">{{ inactiveCount }}</strong> Sem Núcleo</span>
+              <span class="text-brand-navy/80">Sem Núcleo</span>
             </div>
           </div>
 
-          <!-- Foco no Estado Selecionado / Hover -->
-          <div 
-            class="flex items-center justify-between gap-3 bg-brand-white px-4 py-2 rounded-xl border border-brand-navy/10 shadow-sm self-stretch sm:self-auto cursor-pointer hover:border-brand-aqua transition-colors"
-            @click="navigateToState(selectedState)"
-            title="Acessar página do estado"
+          <!-- Foco no Estado ao passar o mouse -->
+          <div
+            v-if="hoveredState"
+            class="flex items-center justify-between gap-3 bg-brand-white px-4 py-2 rounded-xl border border-brand-navy/10 shadow-sm self-stretch sm:self-auto transition-all"
           >
             <div class="flex items-center gap-3">
               <div
                 class="w-10 h-10 rounded-lg flex items-center justify-center font-black text-sm text-brand-navy shadow-inner shrink-0"
                 :class="{
-                  'bg-brand-aqua text-white': selectedState.status === 'ATIVO',
-                  'bg-brand-lime text-brand-navy': selectedState.status === 'EXPANSAO',
-                  'bg-gray-200 text-brand-navy/60': selectedState.status === 'INATIVO'
+                  'bg-brand-aqua text-white': hoveredState.status === 'ATIVO',
+                  'bg-brand-lime text-brand-navy': hoveredState.status === 'EXPANSAO',
+                  'bg-gray-200 text-brand-navy/60': hoveredState.status === 'INATIVO'
                 }"
               >
-                {{ selectedState.uf }}
+                {{ hoveredState.uf }}
               </div>
               <div class="flex flex-col leading-tight">
-                <span class="text-sm font-bold text-brand-navy">{{ selectedState.name }}</span>
+                <span class="text-sm font-bold text-brand-navy">{{ hoveredState.name }}</span>
                 <span class="text-xs text-brand-navy/70">
-                  Região {{ selectedState.region }} • {{ statusLabel(selectedState.status) }}
-                  <template v-if="selectedState.members > 0">
-                    • <strong>{{ selectedState.members }}</strong> membros
+                  Região {{ hoveredState.region }} • {{ statusLabel(hoveredState.status) }}
+                  <template v-if="hoveredState.members > 0">
+                    • <strong>{{ hoveredState.members }}</strong> {{ hoveredState.members === 1 ? 'associado' : 'associados' }}
                   </template>
                 </span>
               </div>
             </div>
-            <span class="text-xs font-bold text-brand-aqua ml-2 hidden sm:inline">Acessar &rarr;</span>
           </div>
         </div>
 
@@ -107,6 +106,7 @@ function statusLabel(status) {
             viewBox="0 0 800 820"
             class="w-full max-w-[620px] h-auto filter drop-shadow-md transition-all duration-300"
             xmlns="http://www.w3.org/2000/svg"
+            @mouseleave="clearHover"
           >
             <g class="states-layer">
               <path
@@ -118,7 +118,7 @@ function statusLabel(status) {
                   state.status === 'ATIVO' ? 'fill-brand-aqua hover:fill-brand-turquoise' : '',
                   state.status === 'EXPANSAO' ? 'fill-brand-lime hover:fill-[#a8be44]' : '',
                   state.status === 'INATIVO' ? 'fill-gray-200 hover:fill-gray-300' : '',
-                  state.uf === selectedState.uf ? 'stroke-brand-navy stroke-[2.5] filter drop-shadow-lg' : 'stroke-white stroke-[1.2]'
+                  state.uf === hoveredState?.uf ? 'stroke-brand-navy stroke-[2.5] filter drop-shadow-lg' : 'stroke-white stroke-[1.2]'
                 ]"
                 @mouseenter="hoverState(state)"
                 @click="navigateToState(state)"

@@ -20,13 +20,6 @@ defineProps({
   <!-- 4. SEÇÃO "NOSSAS PESSOAS & SEJA UM ASSOCIADO" -->
   <!-- ========================================== -->
   <section id="pessoas" class="relative bg-brand-navy text-brand-white py-16 md:py-24 px-6 overflow-hidden scroll-mt-20">
-    <!-- Vetor Decorativo Amarelo/Verde (Símbolo Nexa no rodapé direito) -->
-    <div class="absolute -bottom-8 -right-12 md:right-0 z-0 w-72 h-72 md:w-96 md:h-96 text-brand-lime pointer-events-none opacity-90">
-      <svg class="w-full h-full" fill="currentColor" viewBox="0 0 320 280">
-        <polygon points="180,20 320,120 240,240 180,180 80,260 120,140 0,160" />
-      </svg>
-    </div>
-
     <div class="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 md:gap-14">
       <!-- Coluna de Texto -->
       <div class="w-full md:w-3/5 space-y-6">
