@@ -43,7 +43,7 @@ defineProps({
         />
         <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
         <div class="flex flex-col text-xs text-brand-navy/70 leading-tight">
-          <span class="font-bold text-brand-navy">Junior Achievement Alumni Brasil</span>
+          <span class="font-bold text-brand-navy">Junior Achievement Alumni Brasil (Nexa Brasil)</span>
           <span>Desenvolvimento, Conexão e Inspiração de Jovens Líderes</span>
         </div>
       </div>

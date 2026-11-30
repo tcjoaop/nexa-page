@@ -22,6 +22,18 @@ const router = createRouter({
       component: () => import('../views/AboutView.vue'),
     },
     {
+      // Página de Gestão Nacional / Nossas Pessoas
+      path: '/pessoas',
+      name: 'people',
+      component: () => import('../views/PeopleView.vue'),
+    },
+    {
+      // Página Nossa História (30 Anos)
+      path: '/historia',
+      name: 'history',
+      component: () => import('../views/HistoryView.vue'),
+    },
+    {
       // Página de Parcerias Institucionais & Corporativas
       path: '/parcerias',
       name: 'partnerships',
