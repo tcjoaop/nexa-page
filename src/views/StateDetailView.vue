@@ -40,13 +40,13 @@ function statusLabel(status) {
   <div class="min-h-screen bg-brand-white text-brand-navy antialiased flex flex-col items-center justify-between selection:bg-brand-lime selection:text-brand-navy">
     
     <!-- Barra Superior Sutil com Atalho para Home Nacional -->
-    <header class="w-full max-w-md mx-auto pt-6 px-4 flex items-center justify-between">
+    <header class="w-full max-w-md mx-auto pt-[max(1.5rem,env(safe-area-inset-top))] px-4 flex items-center justify-between">
       <router-link
         to="/"
-        class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-navy/60 hover:text-brand-aqua transition-colors py-1.5 px-3 rounded-full bg-gray-100/70 hover:bg-gray-100"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-navy/60 hover:text-brand-aqua transition-colors py-2 px-3 rounded-full bg-gray-100/70 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
         title="Voltar para o Portal Nacional"
       >
-        <span>&larr;</span>
+        <span aria-hidden="true">&larr;</span>
         <span>Portal Nexa Brasil</span>
       </router-link>
 
@@ -63,7 +63,7 @@ function statusLabel(status) {
     </header>
 
     <!-- Conteúdo Central: Perfil / Bio do Estado -->
-    <main class="w-full max-w-md mx-auto px-4 py-8 flex flex-col items-center">
+    <main id="main-content" class="w-full max-w-md mx-auto px-4 py-8 flex flex-col items-center">
       
       <!-- Avatar / Logo do Estado -->
       <div class="relative mb-5 flex flex-col items-center">
@@ -94,11 +94,11 @@ function statusLabel(status) {
           :href="stateConfig.instagram"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           title="Instagram"
           aria-label="Instagram"
         >
-          <img alt="Instagram" class="w-11 h-11 object-contain" src="/icons/142. Instagram.png" />
+          <img alt="Instagram" width="44" height="44" class="w-11 h-11 object-contain" src="/icons/142. Instagram.png" />
         </a>
 
         <!-- WhatsApp -->
@@ -107,11 +107,11 @@ function statusLabel(status) {
           :href="stateConfig.whatsapp"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           title="WhatsApp"
           aria-label="WhatsApp"
         >
-          <img alt="WhatsApp" class="w-11 h-11 object-contain" src="/icons/149. Whatsapp.png" />
+          <img alt="WhatsApp" width="44" height="44" class="w-11 h-11 object-contain" src="/icons/149. Whatsapp.png" />
         </a>
 
         <!-- LinkedIn -->
@@ -120,22 +120,22 @@ function statusLabel(status) {
           :href="stateConfig.linkedin"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           title="LinkedIn"
           aria-label="LinkedIn"
         >
-          <img alt="LinkedIn" class="w-11 h-11 object-contain" src="/icons/143. LinkedIn.png" />
+          <img alt="LinkedIn" width="44" height="44" class="w-11 h-11 object-contain" src="/icons/143. LinkedIn.png" />
         </a>
 
         <!-- E-mail -->
         <a
           v-if="stateConfig.email"
           :href="`mailto:${stateConfig.email}`"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           title="E-mail"
           aria-label="E-mail"
         >
-          <img alt="E-mail" class="w-11 h-11 object-contain" src="/icons/47. E-mail.png" />
+          <img alt="E-mail" width="44" height="44" class="w-11 h-11 object-contain" src="/icons/47. E-mail.png" />
         </a>
       </div>
 
@@ -147,7 +147,7 @@ function statusLabel(status) {
           :href="link.url"
           :target="link.url.startsWith('http') ? '_blank' : '_self'"
           rel="noopener noreferrer"
-          class="group relative w-full p-4 rounded-2xl border transition-all duration-200 flex items-center justify-between shadow-xs hover:shadow-md transform hover:-translate-y-0.5"
+          class="group relative w-full p-4 rounded-2xl border transition-[transform,box-shadow,background-color,border-color] duration-200 flex items-center justify-between shadow-xs hover:shadow-md transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
           :class="[
             link.featured
               ? 'bg-gradient-to-r from-brand-aqua to-brand-turquoise text-white border-transparent'
@@ -157,6 +157,7 @@ function statusLabel(status) {
           <div class="flex items-center gap-3.5 min-w-0 pr-2">
             <!-- Ícone do Link -->
             <div
+              aria-hidden="true"
               class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
               :class="link.featured ? 'bg-white/95 shadow-2xs p-1' : ''"
             >
@@ -164,6 +165,8 @@ function statusLabel(status) {
               <img
                 v-if="link.icon === 'star'"
                 alt=""
+                width="40"
+                height="40"
                 class="w-10 h-10 object-contain"
                 src="/icons/34. Confiança - Estrela.png"
               />
@@ -171,6 +174,8 @@ function statusLabel(status) {
               <img
                 v-else-if="link.icon === 'whatsapp'"
                 alt=""
+                width="40"
+                height="40"
                 class="w-10 h-10 object-contain"
                 src="/icons/149. Whatsapp.png"
               />
@@ -178,6 +183,8 @@ function statusLabel(status) {
               <img
                 v-else-if="link.icon === 'doc'"
                 alt=""
+                width="40"
+                height="40"
                 class="w-10 h-10 object-contain"
                 src="/icons/45. Documento.png"
               />
@@ -185,6 +192,8 @@ function statusLabel(status) {
               <img
                 v-else-if="link.icon === 'event'"
                 alt=""
+                width="40"
+                height="40"
                 class="w-10 h-10 object-contain"
                 src="/icons/89. Objetivo - Reunião - Conquista.png"
               />
@@ -192,6 +201,8 @@ function statusLabel(status) {
               <img
                 v-else
                 alt=""
+                width="40"
+                height="40"
                 class="w-10 h-10 object-contain"
                 src="/icons/33. Conexão Remota.png"
               />
@@ -237,11 +248,14 @@ function statusLabel(status) {
     </main>
 
     <!-- Rodapé Minimalista do Linktree -->
-    <footer class="w-full max-w-md mx-auto py-8 px-4 flex flex-col items-center justify-center gap-2 text-center border-t border-gray-100">
-      <router-link to="/" class="flex items-center gap-2 hover:opacity-90 transition-opacity">
+    <footer class="w-full max-w-md mx-auto pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] px-4 flex flex-col items-center justify-center gap-2 text-center border-t border-gray-100">
+      <router-link to="/" class="flex items-center gap-2 hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-lg">
         <img
           src="/logos/logo-nexa-horizontal.png"
           alt="Nexa Brasil"
+          width="88"
+          height="24"
+          loading="lazy"
           class="h-6 w-auto object-contain opacity-80"
         />
       </router-link>

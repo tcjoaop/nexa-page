@@ -33,7 +33,7 @@ function goHome() {
   <div class="flex flex-col min-h-screen bg-brand-white text-brand-navy antialiased">
     <TheHeader />
 
-    <main class="flex-1 flex items-center justify-center py-16 px-6">
+    <main id="main-content" class="flex-1 flex items-center justify-center py-16 px-6">
       <div class="max-w-md w-full mx-auto text-center flex flex-col items-center">
         
         <!-- Símbolo / Ilustração do Erro 404 com as cores da marca -->
@@ -56,15 +56,19 @@ function goHome() {
         </p>
 
         <!-- Indicador de Redirecionamento Automático -->
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 text-xs font-semibold text-brand-navy/70 mb-8 border border-gray-200">
-          <span class="w-2 h-2 rounded-full bg-brand-aqua animate-ping"></span>
-          <span>Redirecionando em <strong class="text-brand-navy font-bold">{{ countdown }}s</strong>...</span>
+        <div
+          aria-live="polite"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 text-xs font-semibold text-brand-navy/70 mb-8 border border-gray-200"
+        >
+          <span aria-hidden="true" class="w-2 h-2 rounded-full bg-brand-aqua animate-ping motion-reduce:animate-none"></span>
+          <span>Redirecionando em <strong class="text-brand-navy font-bold tabular-nums">{{ countdown }}s</strong>…</span>
         </div>
 
         <!-- Botão Manual para Voltar Imediatamente -->
         <button
+          type="button"
           @click="goHome"
-          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-aqua to-brand-turquoise text-white font-bold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-aqua to-brand-turquoise text-white font-bold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-[transform,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
         >
           Voltar para a Página Inicial Agora &rarr;
         </button>

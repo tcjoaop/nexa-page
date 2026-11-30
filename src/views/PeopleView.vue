@@ -8,7 +8,7 @@ import TheFooter from '@/components/TheFooter.vue'
 <template>
   <div class="flex flex-col min-h-screen bg-[#1E3D4B]">
     <TheHeader />
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <TeamCarousel />
       <TalentsShowcase />
     </main>

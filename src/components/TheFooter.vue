@@ -32,13 +32,16 @@ defineProps({
   <!-- ========================================== -->
   <!-- FOOTER / REDES SOCIAIS & MARCA             -->
   <!-- ========================================== -->
-  <footer class="bg-brand-white py-12 px-6 border-t border-gray-100">
+  <footer class="bg-brand-white pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] px-6 border-t border-gray-100">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
       <!-- Logo Oficial e Créditos Institucionais -->
       <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
         <img
           src="/logos/logo-nexa-horizontal.png"
           alt="Nexa Brasil"
+          width="116"
+          height="32"
+          loading="lazy"
           class="h-8 w-auto object-contain opacity-90"
         />
         <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
@@ -53,13 +56,16 @@ defineProps({
         <!-- Instagram -->
         <a
           aria-label="Instagram Nexa Brasil"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           href="https://instagram.com/nexabrasil"
           rel="noopener noreferrer"
           target="_blank"
         >
           <img
             alt="Instagram"
+            width="48"
+            height="48"
+            loading="lazy"
             class="w-12 h-12 object-contain"
             src="/icons/142. Instagram.png"
           />
@@ -68,13 +74,16 @@ defineProps({
         <!-- TikTok -->
         <a
           aria-label="TikTok Nexa Brasil"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           href="https://tiktok.com/@nexabrasil"
           rel="noopener noreferrer"
           target="_blank"
         >
           <img
             alt="TikTok"
+            width="48"
+            height="48"
+            loading="lazy"
             class="w-12 h-12 object-contain"
             src="/icons/147. TikTok.png"
           />
@@ -83,13 +92,16 @@ defineProps({
         <!-- LinkedIn -->
         <a
           aria-label="LinkedIn Nexa Brasil"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           href="https://linkedin.com/company/nexabrasil"
           rel="noopener noreferrer"
           target="_blank"
         >
           <img
             alt="LinkedIn"
+            width="48"
+            height="48"
+            loading="lazy"
             class="w-12 h-12 object-contain"
             src="/icons/143. LinkedIn.png"
           />
@@ -98,13 +110,16 @@ defineProps({
         <!-- WhatsApp -->
         <a
           aria-label="WhatsApp Nexa Brasil"
-          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+          class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
           href="https://whatsapp.com"
           rel="noopener noreferrer"
           target="_blank"
         >
           <img
             alt="WhatsApp"
+            width="48"
+            height="48"
+            loading="lazy"
             class="w-12 h-12 object-contain"
             src="/icons/149. Whatsapp.png"
           />

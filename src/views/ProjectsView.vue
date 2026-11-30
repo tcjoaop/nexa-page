@@ -7,7 +7,7 @@ import TheFooter from '@/components/TheFooter.vue'
 <template>
   <div class="flex flex-col min-h-screen bg-gray-50/70">
     <TheHeader />
-    <main class="flex-1 flex items-center">
+    <main id="main-content" class="flex-1 flex items-center">
       <ProjectsCarousel />
     </main>
     <TheFooter />

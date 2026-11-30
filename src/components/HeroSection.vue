@@ -22,6 +22,7 @@ defineProps({
       <img
         alt="Foto da rede de jovens Nexa"
         class="w-full h-full object-cover object-[50%_45%]"
+        fetchpriority="high"
         height="1080"
         :src="heroImage"
         width="1920"
@@ -33,7 +34,7 @@ defineProps({
     <!-- Bloco 100% azul abaixo da foto para o título não tapar ninguém -->
     <div class="relative z-10 w-full bg-brand-aqua -mt-4 sm:-mt-6 pt-2 pb-12 sm:pb-16 md:pb-20 px-6">
       <div class="w-full max-w-6xl mx-auto flex flex-col items-start justify-end text-left">
-        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-brand-white leading-[1.15] max-w-4xl tracking-tight drop-shadow-sm whitespace-pre-line">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-brand-white leading-[1.15] max-w-4xl tracking-tight drop-shadow-sm whitespace-pre-line text-balance">
           Conectando,<br />
           inspirando e<br />
           desenvolvendo<br />

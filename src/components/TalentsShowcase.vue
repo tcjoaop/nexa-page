@@ -89,7 +89,7 @@ function getInitials(name) {
         <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#E2DC4A] mb-3">
           Histórias que Inspiram
         </p>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-[0.16em] text-white">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-[0.08em] sm:tracking-[0.16em] text-white text-balance">
           TALENTOS DA REDE
         </h2>
       </header>
@@ -108,7 +108,7 @@ function getInitials(name) {
             <div class="relative w-64 h-80 sm:w-72 sm:h-88 flex items-end justify-center">
               <!-- Camada 1: Container de fundo arredondado com gradiente -->
               <div
-                class="absolute bottom-0 w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-gradient-to-t from-[#274B5C] to-[#2E5B70] border border-white/15 shadow-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                class="absolute bottom-0 w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-gradient-to-t from-[#274B5C] to-[#2E5B70] border border-white/15 shadow-xl transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 :class="
                   isRevealed(talent.id)
                     ? 'opacity-100 scale-100'
@@ -122,7 +122,9 @@ function getInitials(name) {
                   v-if="talent.imageUrl && !brokenPhotos[talent.id]"
                   :src="talent.imageUrl"
                   :alt="`${talent.name} — ${talent.stateBadge}`"
-                  class="w-full h-auto object-contain object-bottom transition-all duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  width="288"
+                  height="352"
+                  class="w-full h-auto object-contain object-bottom transition-[opacity,transform] duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   :class="
                     isRevealed(talent.id)
                       ? '-translate-y-3 scale-105 opacity-100'
@@ -135,7 +137,7 @@ function getInitials(name) {
                 <!-- Fallback com iniciais quando o PNG ainda não foi enviado -->
                 <div
                   v-else
-                  class="w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center transition-all duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  class="w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center transition-[opacity,transform] duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   :class="
                     isRevealed(talent.id)
                       ? 'translate-y-0 scale-105 opacity-100'
@@ -152,7 +154,7 @@ function getInitials(name) {
 
           <!-- Coluna de Texto / Storytelling -->
           <div
-            class="w-full md:w-7/12 flex flex-col items-start text-left transition-all duration-700 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            class="w-full md:w-7/12 flex flex-col items-start text-left transition-[opacity,transform] duration-700 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
             :class="
               isRevealed(talent.id)
                 ? 'opacity-100 translate-y-0'
@@ -190,7 +192,7 @@ function getInitials(name) {
               v-if="talent.quote"
               class="border-l-2 border-[#E2DC4A] pl-4 italic text-sm sm:text-base text-white/80 max-w-lg mb-4"
             >
-              "{{ talent.quote }}"
+              “{{ talent.quote }}”
             </blockquote>
 
             <!-- Link discreto opcional -->

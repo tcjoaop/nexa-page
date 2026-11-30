@@ -22,7 +22,7 @@ function submitForm() {
   <div class="flex flex-col min-h-screen bg-brand-white text-brand-navy antialiased">
     <TheHeader />
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       
       <!-- HERO DA PÁGINA DE PARCERIAS -->
       <section class="relative bg-gradient-to-b from-brand-aqua via-brand-turquoise to-brand-navy text-white py-16 md:py-24 px-6 overflow-hidden">
@@ -156,8 +156,8 @@ function submitForm() {
             </p>
           </div>
 
-          <div class="bg-white p-8 sm:p-10 rounded-3xl border border-gray-200/80 shadow-md">
-            <div v-if="formSubmitted" class="py-10 text-center flex flex-col items-center">
+          <div class="bg-white p-6 sm:p-10 rounded-3xl border border-gray-200/80 shadow-md">
+            <div v-if="formSubmitted" aria-live="polite" class="py-10 text-center flex flex-col items-center">
               <div class="w-16 h-16 rounded-full bg-brand-lime/30 text-brand-navy flex items-center justify-center font-black text-2xl mb-4">
                 ✓
               </div>
@@ -166,8 +166,9 @@ function submitForm() {
                 Obrigado pelo interesse em somar com o Nexa Brasil. Nossa equipe entrará em contato nos próximos dias!
               </p>
               <button
+                type="button"
                 @click="formSubmitted = false"
-                class="px-6 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-aqua transition-colors"
+                class="px-6 py-3 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-aqua transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
               >
                 Enviar outra mensagem
               </button>
@@ -175,39 +176,47 @@ function submitForm() {
 
             <form v-else @submit.prevent="submitForm" class="space-y-5">
               <div>
-                <label class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
+                <label for="parceria-nome" class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
                   Seu Nome Completo
                 </label>
                 <input
+                  id="parceria-nome"
+                  name="nome"
                   v-model="form.nome"
                   type="text"
+                  autocomplete="name"
                   required
                   placeholder="Ex: Maria Silva"
-                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-aqua focus:ring-2 focus:ring-brand-aqua/20 text-sm text-brand-navy"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus-visible:border-brand-aqua focus-visible:ring-2 focus-visible:ring-brand-aqua/25 text-base sm:text-sm text-brand-navy"
                 />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
+                  <label for="parceria-organizacao" class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
                     Empresa ou Organização
                   </label>
                   <input
+                    id="parceria-organizacao"
+                    name="organizacao"
                     v-model="form.organizacao"
                     type="text"
+                    autocomplete="organization"
                     required
                     placeholder="Ex: Startup X / Fundação Y"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-aqua focus:ring-2 focus:ring-brand-aqua/20 text-sm text-brand-navy"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus-visible:border-brand-aqua focus-visible:ring-2 focus-visible:ring-brand-aqua/25 text-base sm:text-sm text-brand-navy"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
+                  <label for="parceria-tipo" class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
                     Tipo de Instituição
                   </label>
                   <select
+                    id="parceria-tipo"
+                    name="tipo"
                     v-model="form.tipo"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-aqua focus:ring-2 focus:ring-brand-aqua/20 text-sm text-brand-navy bg-white"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus-visible:border-brand-aqua focus-visible:ring-2 focus-visible:ring-brand-aqua/25 text-base sm:text-sm text-brand-navy bg-white"
                   >
                     <option>Empresa Privada</option>
                     <option>Startup / Hub de Inovação</option>
@@ -221,47 +230,58 @@ function submitForm() {
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
+                  <label for="parceria-email" class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
                     E-mail Corporativo
                   </label>
                   <input
+                    id="parceria-email"
+                    name="email"
                     v-model="form.email"
                     type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    spellcheck="false"
                     required
                     placeholder="voce@empresa.com.br"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-aqua focus:ring-2 focus:ring-brand-aqua/20 text-sm text-brand-navy"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus-visible:border-brand-aqua focus-visible:ring-2 focus-visible:ring-brand-aqua/25 text-base sm:text-sm text-brand-navy"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
+                  <label for="parceria-telefone" class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
                     WhatsApp ou Telefone
                   </label>
                   <input
+                    id="parceria-telefone"
+                    name="telefone"
                     v-model="form.telefone"
                     type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
                     placeholder="(11) 99999-9999"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-aqua focus:ring-2 focus:ring-brand-aqua/20 text-sm text-brand-navy"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus-visible:border-brand-aqua focus-visible:ring-2 focus-visible:ring-brand-aqua/25 text-base sm:text-sm text-brand-navy"
                   />
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
+                <label for="parceria-mensagem" class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">
                   Como você imagina essa parceria?
                 </label>
                 <textarea
+                  id="parceria-mensagem"
+                  name="mensagem"
                   v-model="form.mensagem"
                   rows="4"
                   required
-                  placeholder="Conte um pouco sobre sua ideia, proposta ou desafio..."
-                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-aqua focus:ring-2 focus:ring-brand-aqua/20 text-sm text-brand-navy resize-none"
+                  placeholder="Conte um pouco sobre sua ideia, proposta ou desafio…"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus-visible:border-brand-aqua focus-visible:ring-2 focus-visible:ring-brand-aqua/25 text-base sm:text-sm text-brand-navy resize-none"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-aqua to-brand-turquoise text-white font-bold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+                class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-aqua to-brand-turquoise text-white font-bold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-[transform,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
               >
                 Enviar Proposta de Parceria &rarr;
               </button>

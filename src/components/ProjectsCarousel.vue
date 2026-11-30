@@ -92,9 +92,9 @@ function handleImageError(id) {
             aria-label="Projeto anterior"
             :disabled="activeIndex === 0"
             @click="slidePrev"
-            class="w-10 h-10 rounded-full bg-white hover:bg-brand-aqua text-brand-navy hover:text-white border border-brand-navy/15 flex items-center justify-center shadow-xs transition-all duration-200 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            class="w-11 h-11 rounded-full bg-white hover:bg-brand-aqua text-brand-navy hover:text-white border border-brand-navy/15 flex items-center justify-center shadow-xs transition-[background-color,color,opacity] duration-200 disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
@@ -103,9 +103,9 @@ function handleImageError(id) {
             aria-label="Próximo projeto"
             :disabled="activeIndex === projects.length - 1"
             @click="slideNext"
-            class="w-10 h-10 rounded-full bg-white hover:bg-brand-aqua text-brand-navy hover:text-white border border-brand-navy/15 flex items-center justify-center shadow-xs transition-all duration-200 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            class="w-11 h-11 rounded-full bg-white hover:bg-brand-aqua text-brand-navy hover:text-white border border-brand-navy/15 flex items-center justify-center shadow-xs transition-[background-color,color,opacity] duration-200 disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
           </button>
@@ -134,6 +134,8 @@ function handleImageError(id) {
               v-if="project.image && !brokenImages[project.id]"
               :src="project.image"
               :alt="project.imageAlt"
+              width="1200"
+              height="675"
               class="absolute inset-0 w-full h-full object-cover"
               draggable="false"
               @error="handleImageError(project.id)"
@@ -177,15 +179,16 @@ function handleImageError(id) {
       </Swiper>
 
       <!-- Indicadores (Dots) Clicáveis -->
-      <div class="mt-6 flex items-center justify-center gap-2.5" role="tablist" aria-label="Selecionar projeto">
+      <div class="mt-6 flex items-center justify-center gap-3" role="tablist" aria-label="Selecionar projeto">
         <button
           v-for="(project, index) in projects"
           :key="project.id"
           type="button"
+          role="tab"
           :aria-label="`Ver ${project.title}`"
           :aria-selected="index === activeIndex"
           @click="goToSlide(index)"
-          class="h-2.5 rounded-full transition-all duration-300 cursor-pointer"
+          class="relative h-2.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer before:content-[''] before:absolute before:-inset-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
           :class="
             index === activeIndex
               ? 'w-9 bg-brand-aqua'

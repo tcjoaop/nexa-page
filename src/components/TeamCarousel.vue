@@ -121,7 +121,7 @@ function getInitials(name) {
         <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#E2DC4A] mb-3">
           Nexa Brasil
         </p>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-[0.18em] text-white">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-[0.08em] sm:tracking-[0.18em] text-white text-balance">
           COORDENAÇÃO NACIONAL
         </h1>
       </header>
@@ -135,9 +135,9 @@ function getInitials(name) {
           aria-label="Coordenador anterior"
           :disabled="activeIndex === 0"
           @click="slidePrev"
-          class="hidden sm:flex shrink-0 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#E2DC4A] text-white hover:text-[#1E3D4B] border border-white/20 items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer mr-2 md:mr-4"
+          class="hidden sm:flex shrink-0 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#E2DC4A] text-white hover:text-[#1E3D4B] border border-white/20 items-center justify-center transition-[background-color,color,opacity] duration-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer mr-2 md:mr-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
@@ -169,7 +169,7 @@ function getInitials(name) {
               class="flex justify-center"
             >
               <article
-                class="group flex flex-col items-center text-center transition-all duration-300 select-none w-64"
+                class="group flex flex-col items-center text-center transition-[transform,opacity] duration-300 select-none w-64"
                 :class="
                   index === activeIndex
                     ? 'scale-100 opacity-100'
@@ -194,6 +194,8 @@ function getInitials(name) {
                       v-if="person.photo && !brokenPhotos[person.id]"
                       :src="person.photo"
                       :alt="`${person.name} — ${person.role}`"
+                      width="224"
+                      height="288"
                       class="w-full h-auto object-contain object-bottom transition-transform duration-300 ease-out"
                       :class="
                         index === activeIndex
@@ -250,9 +252,9 @@ function getInitials(name) {
           aria-label="Próximo coordenador"
           :disabled="activeIndex === coordinators.length - 1"
           @click="slideNext"
-          class="hidden sm:flex shrink-0 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#E2DC4A] text-white hover:text-[#1E3D4B] border border-white/20 items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer ml-2 md:ml-4"
+          class="hidden sm:flex shrink-0 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#E2DC4A] text-white hover:text-[#1E3D4B] border border-white/20 items-center justify-center transition-[background-color,color,opacity] duration-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer ml-2 md:ml-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
@@ -265,22 +267,23 @@ function getInitials(name) {
           aria-label="Coordenador anterior"
           :disabled="activeIndex === 0"
           @click="slidePrev"
-          class="sm:hidden w-9 h-9 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center disabled:opacity-30"
+          class="sm:hidden w-11 h-11 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center disabled:opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
-        <div class="flex items-center gap-2.5" role="tablist" aria-label="Selecionar coordenador">
+        <div class="flex items-center gap-3" role="tablist" aria-label="Selecionar coordenador">
           <button
             v-for="(person, index) in coordinators"
             :key="person.id"
             type="button"
+            role="tab"
             :aria-label="`Ver ${person.name}`"
             :aria-selected="index === activeIndex"
             @click="goToSlide(index)"
-            class="h-2.5 rounded-full transition-all duration-300 cursor-pointer"
+            class="relative h-2.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer before:content-[''] before:absolute before:-inset-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
             :class="
               index === activeIndex
                 ? 'w-8 bg-[#E2DC4A]'
@@ -294,9 +297,9 @@ function getInitials(name) {
           aria-label="Próximo coordenador"
           :disabled="activeIndex === coordinators.length - 1"
           @click="slideNext"
-          class="sm:hidden w-9 h-9 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center disabled:opacity-30"
+          class="sm:hidden w-11 h-11 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center disabled:opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>

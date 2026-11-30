@@ -11,7 +11,7 @@ import TheFooter from '@/components/TheFooter.vue'
 <template>
   <div class="flex flex-col min-h-screen">
     <TheHeader />
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <HeroSection />
       <!-- Seção do Mapa Interativo dos Núcleos Nexa no Brasil -->
       <MapSection />

@@ -7,9 +7,13 @@ const router = useRouter()
 const states = ref(BRAZIL_STATES)
 
 const hoveredState = ref(null)
+const selectedUfMobile = ref('')
 
 const activeCount = computed(() => states.value.filter(s => s.status === 'ATIVO').length)
 const expandingCount = computed(() => states.value.filter(s => s.status === 'EXPANSAO').length)
+const sortedStates = computed(() =>
+  [...states.value].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
+)
 
 function hoverState(state) {
   hoveredState.value = state
@@ -22,6 +26,11 @@ function clearHover() {
 function navigateToState(state) {
   const targetRoute = `/${state.uf.toLowerCase()}`
   router.push(targetRoute)
+}
+
+function handleMobileStateChange() {
+  if (!selectedUfMobile.value) return
+  router.push(`/${selectedUfMobile.value.toLowerCase()}`)
 }
 
 function statusLabel(status) {
@@ -38,14 +47,14 @@ function statusLabel(status) {
       <!-- Bloco de Título e Apresentação -->
       <div class="text-center max-w-2xl mx-auto mb-8 md:mb-12">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-lime/25 border border-brand-lime text-brand-navy text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
-          <span class="w-2 h-2 rounded-full bg-brand-navy animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-brand-navy animate-pulse motion-reduce:animate-none"></span>
           <span>Rede Nacional de Líderes</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-3">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-3 text-balance">
           Núcleos Nexa pelo <span class="text-brand-aqua">Brasil</span>
         </h2>
         <p class="text-base sm:text-lg font-medium text-brand-navy/75 leading-relaxed">
-          Clique no seu estado para conhecer a diretoria, projetos locais e oportunidades de desenvolvimento.
+          Toque ou selecione o seu estado para conhecer a diretoria, projetos locais e oportunidades de desenvolvimento.
         </p>
       </div>
 
@@ -100,11 +109,38 @@ function statusLabel(status) {
           </div>
         </div>
 
+        <!-- Seletor Rápido Mobile (garante precisão de toque em estados pequenos como DF, SE, AL, RJ, ES) -->
+        <div class="md:hidden px-5 py-4 border-b border-brand-navy/10 bg-white">
+          <label
+            for="mobile-state-select"
+            class="block text-xs font-bold uppercase tracking-wider text-brand-navy/75 mb-2"
+          >
+            Acesso rápido por estado
+          </label>
+          <select
+            id="mobile-state-select"
+            v-model="selectedUfMobile"
+            @change="handleMobileStateChange"
+            class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-brand-navy/20 bg-white text-base font-semibold text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
+          >
+            <option value="" disabled>Selecione seu estado…</option>
+            <option
+              v-for="state in sortedStates"
+              :key="state.uf"
+              :value="state.uf"
+            >
+              {{ state.name }} ({{ state.uf }}) — {{ statusLabel(state.status) }}
+            </option>
+          </select>
+        </div>
+
         <!-- Área do Mapa Vetorial Proporcional Oficial do IBGE -->
-        <div class="relative w-full p-4 sm:p-8 flex items-center justify-center bg-gray-50/30 select-none">
+        <div class="relative w-full p-4 sm:p-8 flex flex-col items-center justify-center bg-gray-50/30 select-none">
           <svg
             viewBox="0 0 800 820"
-            class="w-full max-w-[620px] h-auto filter drop-shadow-md transition-all duration-300"
+            role="img"
+            aria-label="Mapa interativo dos Núcleos Nexa no Brasil"
+            class="w-full max-w-[620px] h-auto filter drop-shadow-md transition-[filter] duration-300"
             xmlns="http://www.w3.org/2000/svg"
             @mouseleave="clearHover"
           >
@@ -113,23 +149,30 @@ function statusLabel(status) {
                 v-for="state in states"
                 :key="state.uf"
                 :d="state.d"
+                role="button"
+                tabindex="0"
+                :aria-label="`${state.name} (${state.uf}) — ${statusLabel(state.status)}`"
                 :class="[
-                  'state-polygon cursor-pointer transition-all duration-200',
+                  'state-polygon cursor-pointer transition-[fill,stroke,filter] duration-200 focus:outline-none',
                   state.status === 'ATIVO' ? 'fill-brand-aqua hover:fill-brand-turquoise' : '',
                   state.status === 'EXPANSAO' ? 'fill-brand-lime hover:fill-[#a8be44]' : '',
                   state.status === 'INATIVO' ? 'fill-gray-200 hover:fill-gray-300' : '',
                   state.uf === hoveredState?.uf ? 'stroke-brand-navy stroke-[2.5] filter drop-shadow-lg' : 'stroke-white stroke-[1.2]'
                 ]"
                 @mouseenter="hoverState(state)"
+                @focus="hoverState(state)"
+                @blur="clearHover"
                 @click="navigateToState(state)"
+                @keydown.enter.prevent="navigateToState(state)"
+                @keydown.space.prevent="navigateToState(state)"
               >
                 <title>{{ state.name }} ({{ state.uf }}) — Clique para acessar /{{ state.uf.toLowerCase() }}</title>
               </path>
             </g>
           </svg>
 
-          <!-- Legenda Inferior Sutil com diretrizes da marca -->
-          <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-brand-navy/10 shadow-md flex flex-col gap-1.5 text-[11px] font-semibold text-brand-navy">
+          <!-- Legenda Inferior: estática abaixo do mapa no mobile para não cobrir estados, flutuante no desktop -->
+          <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-6 sm:right-6 w-full sm:w-auto bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-brand-navy/10 shadow-md flex flex-row sm:flex-col flex-wrap justify-between sm:justify-start gap-2 sm:gap-1.5 text-[11px] font-semibold text-brand-navy">
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded bg-brand-aqua"></span>
               <span>Núcleo Ativo</span>

@@ -110,7 +110,7 @@ const { isRevealed, observeElement } = useScrollReveal({
   <div class="flex flex-col min-h-screen bg-brand-white text-brand-navy">
     <TheHeader />
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <!-- 1. HERO COMEMORATIVO (30 ANOS) -->
       <section class="bg-[#1E3D4B] text-white py-12 md:py-16 px-6">
         <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
@@ -130,11 +130,11 @@ const { isRevealed, observeElement } = useScrollReveal({
       </section>
 
       <!-- 2. LINHA DO TEMPO CRONOLÓGICA (ZIG-ZAG COMPACTA) -->
-      <section id="timeline-flow" class="bg-gray-50/60 py-10 md:py-14 px-6">
+      <section id="timeline-flow" class="bg-gray-50/60 py-10 md:py-14 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto relative">
           <!-- Linha vertical central (desktop) / esquerda (mobile) -->
           <div
-            class="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 md:-translate-x-1/2 bg-gradient-to-b from-brand-aqua via-brand-lime to-brand-navy/30"
+            class="absolute left-3 md:left-1/2 top-4 bottom-4 w-0.5 md:-translate-x-1/2 bg-gradient-to-b from-brand-aqua via-brand-lime to-brand-navy/30"
             aria-hidden="true"
           />
 
@@ -143,7 +143,7 @@ const { isRevealed, observeElement } = useScrollReveal({
               v-for="(item, index) in milestones"
               :key="item.id"
               :ref="(el) => observeElement(el, item.id)"
-              class="relative flex flex-col md:flex-row items-start md:items-center w-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              class="relative flex flex-col md:flex-row items-start md:items-center w-full transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
               :class="[
                 index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse',
                 isRevealed(item.id) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
@@ -151,11 +151,11 @@ const { isRevealed, observeElement } = useScrollReveal({
             >
               <!-- Card do Marco -->
               <div
-                class="w-full md:w-1/2 pl-11 md:pl-0"
+                class="w-full md:w-1/2 pl-9 md:pl-0"
                 :class="index % 2 === 0 ? 'md:pr-9' : 'md:pl-9'"
               >
                 <div
-                  class="rounded-2xl p-5 sm:p-6 border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                  class="rounded-2xl p-5 sm:p-6 border transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                   :class="
                     item.highlight
                       ? 'bg-[#1E3D4B] text-white border-[#1E3D4B] shadow-md'
@@ -203,6 +203,8 @@ const { isRevealed, observeElement } = useScrollReveal({
                     <img
                       :src="item.image"
                       :alt="item.imageAlt"
+                      width="800"
+                      height="320"
                       class="w-full h-40 object-cover transition-transform duration-300 hover:scale-[1.02]"
                       loading="lazy"
                     />
@@ -212,7 +214,7 @@ const { isRevealed, observeElement } = useScrollReveal({
 
               <!-- Nó central na linha do tempo -->
               <div
-                class="absolute left-4 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full border-[3px] border-white shadow-sm"
+                class="absolute left-3 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full border-[3px] border-white shadow-sm"
                 :class="item.highlight ? 'bg-[#E2DC4A] w-5 h-5' : 'bg-brand-aqua'"
                 aria-hidden="true"
               />
@@ -242,13 +244,13 @@ const { isRevealed, observeElement } = useScrollReveal({
           <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
             <router-link
               to="/#projetos"
-              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-xl bg-[#E2DC4A] hover:bg-[#d4ce3d] text-[#1E3D4B] font-black text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#E2DC4A] hover:bg-[#d4ce3d] text-[#1E3D4B] font-black text-sm sm:text-base transition-[transform,background-color] duration-200 hover:-translate-y-0.5 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Faça Parte da Rede Nexa
             </router-link>
             <router-link
               to="/#mapa-nucleos"
-              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition-all duration-200"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
             >
               Ver Mapa dos Núcleos Estaduais
             </router-link>

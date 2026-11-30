@@ -56,7 +56,7 @@ defineProps({
         <a
           v-for="item in items"
           :key="item.id"
-          class="block w-full py-4 sm:py-5 px-6 sm:px-8 rounded-full bg-brand-aqua hover:bg-brand-turquoise text-white text-base sm:text-lg tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg shadow-md focus:outline-none"
+          class="block w-full py-4 sm:py-5 px-6 sm:px-8 rounded-full bg-brand-aqua hover:bg-brand-turquoise text-white text-base sm:text-lg tracking-wide transition-[transform,background-color,box-shadow] duration-300 transform hover:-translate-y-0.5 hover:shadow-lg shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:ring-offset-brand-lime"
           :href="item.href"
         >
           <span v-html="item.labelHtml"></span>

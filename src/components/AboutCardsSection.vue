@@ -58,7 +58,7 @@ defineProps({
 
           <!-- Conteúdo Textual -->
           <div class="flex flex-col flex-1">
-            <h3 class="text-2xl sm:text-3xl font-black text-brand-navy mb-3 tracking-tight">
+            <h3 class="text-2xl sm:text-3xl font-black text-brand-navy mb-3 tracking-tight text-balance">
               {{ card.title }}
             </h3>
             <p class="text-brand-navy/90 text-sm sm:text-base leading-relaxed font-normal flex-1">
