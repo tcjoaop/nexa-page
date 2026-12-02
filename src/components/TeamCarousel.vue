@@ -16,7 +16,7 @@ const coordinators = ref([
     name: 'João Pedro',
     role: 'Presidente',
     stateUnit: 'Nexa MG',
-    photo: '/team/joao-pedro.png',
+    photo: '/team/coord/joao-pedro.png',
     bio: 'Lidera a estratégia nacional da Rede Nexa Brasil, articulando os núcleos estaduais e fortalecendo a conexão institucional com a Junior Achievement.',
     linkedin: '',
     instagram: ''
@@ -26,7 +26,7 @@ const coordinators = ref([
     name: 'Luísa Blaszak',
     role: 'Vice-Presidente',
     stateUnit: 'Nexa RS',
-    photo: '/team/luisa-blaszak.png',
+    photo: '/team/coord/luisa-blaszak.png',
     bio: 'Atua ao lado da presidência no acompanhamento das metas nacionais, governança da diretoria e suporte direto às lideranças estaduais.',
     linkedin: '',
     instagram: ''
@@ -36,7 +36,7 @@ const coordinators = ref([
     name: 'Yan Oliver',
     role: 'Projetos',
     stateUnit: 'Nexa RJ',
-    photo: '/team/yan-oliver.png',
+    photo: '/team/coord/yan-oliver.png',
     bio: 'Coordena o portfólio de projetos, programas e iniciativas práticas da rede, transformando ideias em experiências de impacto para jovens associados.',
     linkedin: '',
     instagram: ''
@@ -46,7 +46,7 @@ const coordinators = ref([
     name: 'João Henrique',
     role: 'Rede',
     stateUnit: 'Nexa RS',
-    photo: '/team/joao-henrique.png',
+    photo: '/team/coord/joao-henrique.png',
     bio: 'Responsável pela expansão, engajamento e saúde dos núcleos estaduais, apoiando a criação e consolidação de novas frentes pelo Brasil.',
     linkedin: '',
     instagram: ''
@@ -56,7 +56,7 @@ const coordinators = ref([
     name: 'Gabriel Mota',
     role: 'Comunicação',
     stateUnit: 'Nexa MA',
-    photo: '/team/gabriel-mota.png',
+    photo: '/team/coord/gabriel-mota.png',
     bio: 'Conduz o posicionamento, a identidade visual e os canais digitais do Nexa Brasil para amplificar histórias e oportunidades da juventude.',
     linkedin: '',
     instagram: ''
@@ -143,7 +143,7 @@ function getInitials(name) {
         </button>
 
         <!-- Swiper Container -->
-        <div class="w-full min-w-0">
+        <div class="flex-1 min-w-0">
           <Swiper
             :modules="modules"
             :slides-per-view="1"
@@ -169,57 +169,51 @@ function getInitials(name) {
               class="flex justify-center"
             >
               <article
-                class="group flex flex-col items-center text-center transition-[transform,opacity] duration-300 select-none w-64"
+                class="group flex flex-col items-center text-center transition-[transform,opacity] duration-300 select-none w-64 mx-auto"
                 :class="
                   index === activeIndex
                     ? 'scale-100 opacity-100'
                     : 'scale-90 opacity-55 hover:opacity-80 cursor-pointer'
                 "
               >
-                <!-- Efeito Pop-Out: espaço extra no topo + círculo na base + recorte inferior -->
-                <div class="relative w-56 h-72 flex items-end justify-center mb-5">
-                  <!-- Camada de fundo (círculo) -->
-                  <div
-                    class="absolute bottom-0 w-56 h-56 rounded-full bg-[#274B5C] border shadow-lg transition-colors duration-300"
+                <!-- Foto em formato circular -->
+                <div
+                  class="relative w-56 h-56 rounded-full overflow-hidden bg-[#274B5C] border-2 shadow-lg transition-colors duration-300 mb-5 flex items-center justify-center"
+                  :class="
+                    index === activeIndex
+                      ? 'border-[#E2DC4A]/70 shadow-xl'
+                      : 'border-white/15 group-hover:border-white/30'
+                  "
+                >
+                  <img
+                    v-if="person.photo && !brokenPhotos[person.id]"
+                    :src="person.photo"
+                    :alt="`${person.name} — ${person.role}`"
+                    width="224"
+                    height="224"
+                    class="w-full h-full object-cover object-top transition-transform duration-300 ease-out"
                     :class="
                       index === activeIndex
-                        ? 'border-[#E2DC4A]/60 shadow-xl'
-                        : 'border-white/15 group-hover:border-white/30'
+                        ? 'scale-105'
+                        : 'group-hover:scale-105'
                     "
+                    draggable="false"
+                    @error="handleImageError(person.id)"
                   />
 
-                  <!-- Camada da foto (recorte apenas na base arredondada) -->
-                  <div class="w-56 h-72 rounded-b-full overflow-hidden flex items-end justify-center relative z-10">
-                    <img
-                      v-if="person.photo && !brokenPhotos[person.id]"
-                      :src="person.photo"
-                      :alt="`${person.name} — ${person.role}`"
-                      width="224"
-                      height="288"
-                      class="w-full h-auto object-contain object-bottom transition-transform duration-300 ease-out"
-                      :class="
-                        index === activeIndex
-                          ? 'scale-105 -translate-y-2'
-                          : 'group-hover:scale-105 group-hover:-translate-y-2'
-                      "
-                      draggable="false"
-                      @error="handleImageError(person.id)"
-                    />
-
-                    <!-- Fallback elegante caso o PNG transparente ainda não esteja em public/team/ -->
-                    <div
-                      v-else
-                      class="w-56 h-56 flex items-center justify-center transition-transform duration-300 ease-out"
-                      :class="
-                        index === activeIndex
-                          ? 'scale-105 -translate-y-1'
-                          : 'group-hover:scale-105 group-hover:-translate-y-1'
-                      "
-                    >
-                      <span class="text-5xl font-black tracking-tight text-white/30">
-                        {{ getInitials(person.name) }}
-                      </span>
-                    </div>
+                  <!-- Fallback elegante caso o PNG não esteja em public/team/ -->
+                  <div
+                    v-else
+                    class="w-full h-full flex items-center justify-center transition-transform duration-300 ease-out"
+                    :class="
+                      index === activeIndex
+                        ? 'scale-105'
+                        : 'group-hover:scale-105'
+                    "
+                  >
+                    <span class="text-5xl font-black tracking-tight text-white/30">
+                      {{ getInitials(person.name) }}
+                    </span>
                   </div>
                 </div>
 

@@ -1,61 +1,45 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useScrollReveal } from '@/composables/useScrollReveal.js'
+import { BRAZIL_STATES } from '@/statesData.js'
+
+const activeStateGroups = BRAZIL_STATES
+  .filter((state) => state.status === 'ATIVO')
+  .map((state) => ({
+    id: `gerencia-${state.uf.toLowerCase()}`,
+    label: `Gerência Nexa ${state.uf}`
+  }))
+
+const talentGroups = [
+  ...activeStateGroups,
+  { id: 'trilhas', label: 'Trilhas' },
+  { id: 'times-coordenacao', label: 'Times de Coordenação' }
+]
+
+const activeGroup = ref('times-coordenacao')
 
 /**
  * Talentos da Rede — histórias em destaque de associados do Nexa Brasil.
- * Substitua pelos nomes, histórias e PNGs com fundo transparente em `public/team/`.
  */
 const talents = ref([
   {
-    id: 'talento-1',
-    name: 'Mariana Almeida',
-    stateBadge: 'Nexa MG',
-    category: 'Empreendedorismo',
-    headline: 'De participante do Miniempresa a fundadora de startup de educação financeira.',
+    id: 'maria-clara',
+    group: 'times-coordenacao',
+    name: 'Maria Clara',
+    stateBadge: 'Nexa Brasil',
+    category: 'Assessora de Operações Estratégicas',
+    headline: 'Apoia a estruturação e o acompanhamento das operações estratégicas da Rede Nexa Brasil.',
     story:
-      'Iniciou sua jornada na Junior Achievement aos 16 anos e encontrou no Nexa MG o ambiente ideal para testar ideias e construir conexões. Hoje lidera uma edtech que já impactou mais de 4 mil estudantes da rede pública em Minas Gerais.',
-    quote: 'O Nexa me deu coragem para transformar um projeto de fim de semana em negócio real.',
-    imageUrl: '/team/talento-1.png',
-    socialUrl: ''
-  },
-  {
-    id: 'talento-2',
-    name: 'Lucas Ferreira',
-    stateBadge: 'Nexa RJ',
-    category: 'Impacto Social',
-    headline: 'Coordenou a maior ação de voluntariado jovem do estado com 300+ participantes.',
-    story:
-      'Associado desde 2023, Lucas mobilizou ex-alunos da JA no Rio de Janeiro para levar oficinas de preparação profissional a comunidades da região metropolitana. Seu projeto virou referência nacional de engajamento dentro da rede.',
-    quote: 'Quando a gente conecta jovens inconformados, o impacto multiplica rápido.',
-    imageUrl: '/team/talento-2.png',
-    socialUrl: ''
-  },
-  {
-    id: 'talento-3',
-    name: 'Camila Rodrigues',
-    stateBadge: 'Nexa RS',
-    category: 'Tecnologia & Inovação',
-    headline: 'Selecionada para programa internacional de liderança jovem após mentoria na rede.',
-    story:
-      'Participou das mentorias de carreira do Nexa Brasil e desenvolveu uma solução digital para conectar pequenos produtores locais a mercados regionais. Atualmente atua como engenheira de produto e mentora novos associados.',
-    quote: 'As conexões que fiz na rede abriram portas que eu nem sabia que existiam.',
-    imageUrl: '/team/talento-3.png',
-    socialUrl: ''
-  },
-  {
-    id: 'talento-4',
-    name: 'Rafael Nascimento',
-    stateBadge: 'Nexa PI',
-    category: 'Liderança Comunitária',
-    headline: 'Ajudou a estruturar o núcleo estadual e formou uma nova geração de líderes locais.',
-    story:
-      'Com foco em inclusão e desenvolvimento regional, Rafael liderou rodadas de capacitação presencial e online no Piauí, aproximando estudantes do interior das oportunidades nacionais do Nexa e da JA.',
-    quote: 'Fazer parte do Nexa é retribuir o que a JA despertou em cada um de nós.',
-    imageUrl: '/team/talento-4.png',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    quote: 'Placeholder de citação da Maria Clara.',
+    imageUrl: '/team/coord-team/maria-clara.png',
     socialUrl: ''
   }
 ])
+
+const filteredTalents = computed(() =>
+  talents.value.filter((talent) => talent.group === activeGroup.value)
+)
 
 const { isRevealed, observeElement } = useScrollReveal({
   threshold: 0.18,
@@ -85,7 +69,7 @@ function getInitials(name) {
   >
     <div class="max-w-6xl mx-auto">
       <!-- Cabeçalho da Seção -->
-      <header class="text-center mb-16 md:mb-24">
+      <header class="text-center mb-10 md:mb-14">
         <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#E2DC4A] mb-3">
           Histórias que Inspiram
         </p>
@@ -94,10 +78,39 @@ function getInitials(name) {
         </h2>
       </header>
 
+      <!-- Bolinhas Seletoras de Categoria -->
+      <div
+        class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-14 md:mb-20"
+        role="tablist"
+        aria-label="Filtrar talentos por categoria"
+      >
+        <button
+          v-for="group in talentGroups"
+          :key="group.id"
+          type="button"
+          role="tab"
+          :aria-selected="activeGroup === group.id"
+          @click="activeGroup = group.id"
+          class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2DC4A]"
+          :class="
+            activeGroup === group.id
+              ? 'bg-[#E2DC4A] text-[#16303B] border-[#E2DC4A] shadow-md'
+              : 'bg-[#1D3C49]/50 text-white/40 border-white/10 hover:text-white/70 hover:border-white/25'
+          "
+        >
+          <span
+            class="w-2.5 h-2.5 rounded-full transition-colors duration-200"
+            :class="activeGroup === group.id ? 'bg-[#16303B]' : 'bg-white/25'"
+            aria-hidden="true"
+          />
+          {{ group.label }}
+        </button>
+      </div>
+
       <!-- Lista Alternada (Zig-Zag) -->
-      <div class="space-y-20 md:space-y-28">
+      <div v-if="filteredTalents.length > 0" class="space-y-20 md:space-y-28">
         <article
-          v-for="(talent, index) in talents"
+          v-for="(talent, index) in filteredTalents"
           :key="talent.id"
           :ref="(el) => observeElement(el, talent.id)"
           class="flex flex-col items-center gap-12 md:gap-16"
@@ -127,7 +140,7 @@ function getInitials(name) {
                   class="w-full h-auto object-contain object-bottom transition-[opacity,transform] duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   :class="
                     isRevealed(talent.id)
-                      ? '-translate-y-3 scale-105 opacity-100'
+                      ? 'translate-y-0 scale-105 opacity-100'
                       : 'translate-y-10 scale-95 opacity-0'
                   "
                   loading="lazy"
@@ -209,6 +222,13 @@ function getInitials(name) {
           </div>
         </article>
       </div>
+
+      <p
+        v-else
+        class="text-center text-white/55 text-sm sm:text-base py-12"
+      >
+        Em breve novos talentos desta categoria serão exibidos aqui.
+      </p>
     </div>
   </section>
 </template>
