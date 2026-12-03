@@ -8,27 +8,39 @@ defineProps({
     type: Array,
     default: () => [
       {
-        id: 'banco-de-talentos',
-        href: '#banco-de-talentos',
-        labelHtml: 'Banco de talentos <span class="font-normal opacity-90">Nexa Brasil</span>',
-        isBoldTitle: true
+        id: 'prosel-unificado-2027',
+        href: 'https://docs.google.com/forms/d/e/1FAIpQLSfS4m-VTE3TwZ-fwbUGDFT5B5CFf2quTTrMZ2l-z3Knz7kzvg/viewform?usp=sharing&ouid=106732775996331004209',
+        labelHtml: 'Processo Seletivo Unificado <strong class="font-extrabold text-white">2027</strong> (até 06/12)',
+        isBoldTitle: false
+      },
+      {
+        id: 'edital-prosel-2027',
+        href: 'https://docs.google.com/document/d/1vqM5rBJPvIaAmfoOJ91AQq_QM8WGD8XAvg2YeKyYfGE/edit?usp=drivesdk',
+        labelHtml: 'Edital <strong class="font-extrabold text-white">Processo Seletivo 2027</strong>',
+        isBoldTitle: false
+      },
+      {
+        id: 'atualizacao-associado',
+        href: 'https://forms.gle/Cos2GgfTFpMguyQz8',
+        labelHtml: 'Atualização do <strong class="font-extrabold text-white">associado 2027</strong>',
+        isBoldTitle: false
+      },
+      {
+        id: 'grupo-whatsapp',
+        href: 'https://chat.whatsapp.com/B8eEjt1Tl5WFJqUzuxr4sP',
+        labelHtml: 'Grupo Oficial no <strong class="font-extrabold text-white">WhatsApp</strong>',
+        isBoldTitle: false
+      },
+      {
+        id: 'canal-oportunidades',
+        href: 'https://whatsapp.com/channel/0029VaMA6pa0gcfE4wF60Z22',
+        labelHtml: 'Canal de Oportunidades <strong class="font-extrabold text-white">Nexa Brasil</strong>',
+        isBoldTitle: false
       },
       {
         id: 'inspira-ja',
         href: '#inspira-ja',
         labelHtml: 'Faça o <strong class="font-extrabold text-white">Inspira JA</strong>',
-        isBoldTitle: false
-      },
-      {
-        id: 'fotos-pdcn-2026',
-        href: '#fotos-pdcn-2026',
-        labelHtml: 'Fotos <strong class="font-extrabold text-white">PDCN</strong> 2026',
-        isBoldTitle: false
-      },
-      {
-        id: 'atualizacao-associado',
-        href: '#atualizacao-associado',
-        labelHtml: 'Atualização do <strong class="font-extrabold text-white">associado</strong>',
         isBoldTitle: false
       }
     ]
@@ -58,6 +70,9 @@ defineProps({
           :key="item.id"
           class="block w-full py-4 sm:py-5 px-6 sm:px-8 rounded-full bg-brand-aqua hover:bg-brand-turquoise text-white text-base sm:text-lg tracking-wide transition-[transform,background-color,box-shadow] duration-300 transform hover:-translate-y-0.5 hover:shadow-lg shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:ring-offset-brand-lime"
           :href="item.href"
+          :target="item.href.startsWith('http') ? '_blank' : undefined"
+          :rel="item.href.startsWith('http') ? 'noopener noreferrer' : undefined"
+        >
         >
           <span v-html="item.labelHtml"></span>
         </a>

@@ -6,12 +6,20 @@ import TheFooter from '@/components/TheFooter.vue'
 </script>
 
 <template>
-  <div class="flex flex-col min-h-screen bg-[#1E3D4B]">
+  <div class="flex flex-col min-h-screen bg-[#1E3D4B] text-white antialiased">
     <TheHeader />
+
     <main id="main-content" class="flex-1">
-      <TeamCarousel />
-      <TalentsShowcase />
+
+      <div id="coordenacao">
+        <TeamCarousel />
+      </div>
+
+      <div id="talentos">
+        <TalentsShowcase />
+      </div>
     </main>
+
     <TheFooter />
   </div>
 </template>

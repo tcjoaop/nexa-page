@@ -57,7 +57,7 @@ defineProps({
         <a
           aria-label="Instagram Nexa Brasil"
           class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
-          href="https://instagram.com/nexabrasil"
+          href="https://www.instagram.com/nexabr"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -75,7 +75,7 @@ defineProps({
         <a
           aria-label="TikTok Nexa Brasil"
           class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
-          href="https://tiktok.com/@nexabrasil"
+          href="https://www.tiktok.com/@nexabr"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -93,7 +93,7 @@ defineProps({
         <a
           aria-label="LinkedIn Nexa Brasil"
           class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua rounded-xl"
-          href="https://linkedin.com/company/nexabrasil"
+          href="https://www.linkedin.com/company/nexabr/"
           rel="noopener noreferrer"
           target="_blank"
         >

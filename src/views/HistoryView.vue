@@ -29,7 +29,7 @@ const milestones = [
     title: 'Expansão Nacional: Criação do Nexa RJ',
     description:
       'O modelo ultrapassa as fronteiras do Rio Grande do Sul. Com a fundação do Núcleo do Rio de Janeiro, o Nexa inicia a transição de um polo estadual para uma federação colaborativa nacional de jovens empreendedores inquietos.',
-    image: '/photos/delegacao_rj.webp',
+    image: '/photos/landing/delegacao_rj.webp',
     imageAlt: 'Delegação do Nexa Rio de Janeiro',
     highlight: false
   },
@@ -94,7 +94,7 @@ const milestones = [
     title: 'O Jubileu de Pérola: O Futuro é Inquieto',
     description:
       'Três décadas ininterruptas formando CEOs, ativistas sociais, formuladores de políticas públicas e fundadores de startups. O Nexa chega aos 30 anos com presença sólida em todas as regiões e projetos de vanguarda em liderança, inovação e sustentabilidade.',
-    image: '/photos/group.webp',
+    image: '/photos/landing/group.webp',
     imageAlt: 'Jovens da rede Nexa Brasil reunidos em celebração',
     highlight: true
   }

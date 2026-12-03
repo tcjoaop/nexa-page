@@ -7,7 +7,7 @@ defineProps({
   },
   heroImage: {
     type: String,
-    default: '/photos/group.webp'
+    default: '/photos/landing/group.webp'
   }
 })
 </script>

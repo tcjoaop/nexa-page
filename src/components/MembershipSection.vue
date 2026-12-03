@@ -10,7 +10,7 @@ defineProps({
   },
   ctaLink: {
     type: String,
-    default: '#oportunidades'
+    default: 'https://forms.gle/Cos2GgfTFpMguyQz8'
   }
 })
 </script>
@@ -48,6 +48,9 @@ defineProps({
         <a
           class="w-full sm:w-auto inline-flex items-center justify-center bg-brand-lime hover:bg-[#a8be44] text-brand-navy font-black text-lg md:text-xl py-4 md:py-5 px-8 md:px-10 rounded-2xl shadow-xl transition-[transform,background-color,box-shadow] duration-300 transform hover:scale-105 active:scale-95 text-center uppercase tracking-wide border-2 border-brand-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
           :href="ctaLink"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
         >
           {{ ctaText }}
         </a>

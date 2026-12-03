@@ -20,10 +20,17 @@ const stateInfo = computed(() => {
 
 // Configuração de bio e links (faz merge dos dados específicos com os padrões)
 const stateConfig = computed(() => {
-  const custom = STATES_CONFIG[ufParam.value] || {}
+  const uf = ufParam.value
+  const ufLower = uf.toLowerCase()
+  const custom = STATES_CONFIG[uf] || {}
+  const stateInstagram = uf === 'MG' ? 'https://instagram.com/nexaminas' : `https://instagram.com/nexa${ufLower}`
+  const stateEmail = `${ufLower}@nexa.org.br`
+
   return {
     ...DEFAULT_STATE_CONFIG,
     ...custom,
+    instagram: stateInstagram,
+    email: stateEmail,
     tagline: custom.tagline || `Núcleo de Jovens Empreendedores de ${stateInfo.value.name}`,
     links: custom.links && custom.links.length > 0 ? custom.links : DEFAULT_STATE_CONFIG.links
   }

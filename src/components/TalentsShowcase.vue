@@ -30,8 +30,8 @@ const talents = ref([
     category: 'Assessora de Operações Estratégicas',
     headline: 'Apoia a estruturação e o acompanhamento das operações estratégicas da Rede Nexa Brasil.',
     story:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-    quote: 'Placeholder de citação da Maria Clara.',
+      'Atua diretamente na organização dos processos internos, no acompanhamento de metas das frentes nacionais e no suporte estratégico às lideranças da rede.',
+    quote: 'Organizar e conectar pessoas é o que transforma propósito em impacto real.',
     imageUrl: '/team/coord-team/maria-clara.png',
     socialUrl: ''
   }
@@ -65,9 +65,9 @@ function getInitials(name) {
 <template>
   <section
     aria-label="Talentos da Rede Nexa Brasil"
-    class="w-full bg-[#16303B] text-white py-20 md:py-28 px-6 border-t border-white/10 overflow-hidden"
+    class="w-full bg-[#16303B] text-white py-20 md:py-28 px-4 sm:px-6 border-t border-white/10 overflow-hidden"
   >
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-7xl mx-auto">
       <!-- Cabeçalho da Seção -->
       <header class="text-center mb-10 md:mb-14">
         <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#E2DC4A] mb-3">
