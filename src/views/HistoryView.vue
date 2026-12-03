@@ -11,6 +11,8 @@ const milestones = [
     title: 'Fundação do Nexa no Rio Grande do Sul',
     description:
       'Após participarem do Programa Miniempresa, jovens decidem que a formatura não seria a despedida. Nasce o primeiro Núcleo de Ex-Achievers no RS, liderado pela pioneira Carolina Werle, primeira Gerente Geral na história do Nexa, criando os alicerces do associativismo jovem.',
+    image: '/photos/history/historia-nexa-01.webp',
+    imageAlt: 'Fundação do Nexa no Rio Grande do Sul em 1996',
     highlight: false
   },
   {
@@ -20,6 +22,8 @@ const milestones = [
     title: 'A Primeira Rede Formal de Associados',
     description:
       'Consolidação da primeira estrutura estatutária e dos fóruns de discussão quinzenais. A cultura do associativismo juvenil ganha corpo, inaugurando os primeiros programas voluntários de capacitação e mentoria entre gerações de ex-achievers.',
+    image: '/photos/history/historia-nexa-02.webp',
+    imageAlt: 'Primeira rede formal de associados do Nexa',
     highlight: false
   },
   {
@@ -29,7 +33,7 @@ const milestones = [
     title: 'Expansão Nacional: Criação do Nexa RJ',
     description:
       'O modelo ultrapassa as fronteiras do Rio Grande do Sul. Com a fundação do Núcleo do Rio de Janeiro, o Nexa inicia a transição de um polo estadual para uma federação colaborativa nacional de jovens empreendedores inquietos.',
-    image: '/photos/landing/delegacao_rj.webp',
+    image: '/photos/history/historia-nexa-03.webp',
     imageAlt: 'Delegação do Nexa Rio de Janeiro',
     highlight: false
   },
@@ -40,6 +44,8 @@ const milestones = [
     title: 'Findinexa Brasil & Expansão com a Gerdau',
     description:
       'Nasce no Piauí o Findinexa, que se tornaria o maior fórum de empreendedorismo de ex-achievers da América Latina. Em paralelo, a parceria estratégica com o Instituto Gerdau injeta recursos decisivos para fundar núcleos em todas as cinco regiões do país.',
+    image: '/photos/history/historia-nexa-04.webp',
+    imageAlt: 'Findinexa Brasil e expansão nacional',
     highlight: false
   },
   {
@@ -49,6 +55,8 @@ const milestones = [
     title: 'O Primeiro PDCN',
     description:
       'É criado o Programa de Desenvolvimento e Capacitação do Nexa (PDCN). Mais que um treinamento técnico, o PDCN consolida a identidade afetiva da rede: nascem os rituais históricos de check-in, check-out, noites temáticas e o intercâmbio de práticas de liderança.',
+    image: '/photos/history/historia-nexa-05.webp',
+    imageAlt: 'Primeiro Programa de Desenvolvimento e Capacitação do Nexa',
     highlight: false
   },
   {
@@ -58,6 +66,8 @@ const milestones = [
     title: 'Nasce o Nexa Brasil & Coordenação Nacional',
     description:
       'Formalização da primeira Coordenação Nacional eleita com 7 ex-achievers representando Norte, Nordeste, Centro-Oeste, Sudeste e Sul. Acontece em São Paulo o primeiro PDCN realizado fora do Rio Grande do Sul, unificando a marca sob as cores institucionais do Brasil.',
+    image: '/photos/history/historia-nexa-06.webp',
+    imageAlt: 'Nascimento do Nexa Brasil e Coordenação Nacional',
     highlight: false
   },
   {
@@ -67,6 +77,8 @@ const milestones = [
     title: 'Propósito Inquieto & JA Alumni Award',
     description:
       'A rede consolida seu manifesto: "Somos jovens inquietos que desenvolvem jovens líderes". O trabalho é coroado internacionalmente com a conquista do JA Alumni Award 2019 de Melhor Rede de Ex-Achievers de todas as Américas, premiado no congresso continental da JA.',
+    image: '/photos/history/historia-nexa-07.webp',
+    imageAlt: 'Conquista do JA Alumni Award 2019',
     highlight: false
   },
   {
@@ -76,6 +88,8 @@ const milestones = [
     title: 'Adaptação Digital e o Reencontro em Salvador',
     description:
       'Diante do isolamento global, o Nexa migra 100% das suas ações para o ecossistema virtual, promovendo o maior PDCN online com alcance recorde de 22 estados. A superação foi celebrada no histórico reencontro presencial do PDCN 2022 em Salvador, Bahia.',
+    image: '/photos/history/historia-nexa-08.webp',
+    imageAlt: 'Reencontro presencial do PDCN 2022 em Salvador',
     highlight: false
   },
   {
@@ -85,6 +99,8 @@ const milestones = [
     title: 'Rebranding Global & As Três Asas',
     description:
       'Alinhamento com a identidade visual mundial da rede JA Alumni. O emblemático símbolo em origami de três asas — nas cores Verde Corajoso e Água — passa a integrar a marca, mantendo com orgulho o nome "Nexa" e sua governança autônoma no Brasil.',
+    image: '/photos/history/historia-nexa-09.webp',
+    imageAlt: 'Rebranding global do Nexa Brasil',
     highlight: false
   },
   {
@@ -94,8 +110,8 @@ const milestones = [
     title: 'O Jubileu de Pérola: O Futuro é Inquieto',
     description:
       'Três décadas ininterruptas formando CEOs, ativistas sociais, formuladores de políticas públicas e fundadores de startups. O Nexa chega aos 30 anos com presença sólida em todas as regiões e projetos de vanguarda em liderança, inovação e sustentabilidade.',
-    image: '/photos/landing/group.webp',
-    imageAlt: 'Jovens da rede Nexa Brasil reunidos em celebração',
+    image: '/photos/history/historia-nexa-10.webp',
+    imageAlt: 'Jovens da rede Nexa Brasil reunidos em celebração dos 30 anos',
     highlight: true
   }
 ]
@@ -205,7 +221,7 @@ const { isRevealed, observeElement } = useScrollReveal({
                       :alt="item.imageAlt"
                       width="800"
                       height="320"
-                      class="w-full h-40 object-cover transition-transform duration-300 hover:scale-[1.02]"
+                      class="w-full h-64 sm:h-80 object-cover transition-transform duration-300 hover:scale-[1.02]"
                       loading="lazy"
                     />
                   </div>
