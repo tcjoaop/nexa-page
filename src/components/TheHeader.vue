@@ -42,9 +42,9 @@ onUnmounted(() => {
         <img
           src="/logos/logo-nexa-horizontal.png"
           alt="Logotipo Nexa Brasil"
-          width="160"
-          height="44"
-          class="h-8 sm:h-11 w-auto object-contain"
+          width="204"
+          height="56"
+          class="h-11 sm:h-14 w-auto object-contain"
         />
       </router-link>
 

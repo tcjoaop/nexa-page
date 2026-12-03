@@ -16,7 +16,7 @@ const projects = ref([
     title: 'PDCN — Programa de Desenvolvimento e Capacitação do Nexa',
     description:
       'O principal encontro de formação e conexão da rede no Brasil. Reúne jovens associados de diversos estados para dias intensivos de capacitações práticas, troca de experiências entre núcleos, vivências de liderança e fortalecimento do propósito inquieto.',
-    image: '/photos/pdcn.webp',
+    image: '/photos/projects/pdcn.webp',
     imageAlt: 'Participantes reunidos durante o PDCN do Nexa Brasil',
     ctaLabel: 'Saiba mais',
     ctaUrl: ''

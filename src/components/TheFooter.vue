@@ -39,10 +39,10 @@ defineProps({
         <img
           src="/logos/logo-nexa-horizontal.png"
           alt="Nexa Brasil"
-          width="116"
-          height="32"
+          width="174"
+          height="48"
           loading="lazy"
-          class="h-8 w-auto object-contain opacity-90"
+          class="h-11 sm:h-12 w-auto object-contain opacity-90"
         />
         <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
         <div class="flex flex-col text-xs text-brand-navy/70 leading-tight">
