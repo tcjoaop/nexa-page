@@ -7,6 +7,7 @@ defineProps({
         id: 'o-que-fazemos',
         title: 'O que fazemos?',
         image: '/photos/landing/stefanie.webp',
+        imageClass: 'object-[45%_42%] origin-[45%_35%] scale-150',
         alt: 'Jovem participando de projeto do Nexa com bandeira',
         description:
           'O Nexa desenvolve projetos, eventos e experiências práticas que ajudam jovens a aprender na prática e fortalecer o espírito empreendedor. A rede aproveita oportunidades vindas da JA e utiliza a marca da organização como selo de credibilidade. Além disso, apoia iniciativas da JA e mantém os ex-alunos conectados à missão de transformação.'
@@ -14,8 +15,9 @@ defineProps({
       {
         id: 'a-quem-servimos',
         title: 'A quem servimos?',
-        image: '/photos/landing/delegacao_rj.webp',
-        alt: 'Grupo de jovens voluntários e associados do Nexa',
+        image: '/photos/landing/tarcisio.webp',
+        imageClass: 'object-[50%_30%] origin-[50%_25%] scale-150',
+        alt: 'Jovem associado do Nexa Brasil',
         description:
           'O Nexa serve jovens de 14 a 29 anos, especialmente ex-alunos da JA que desejam continuar se desenvolvendo. É uma rede voltada para jovens inconformados, que querem crescer, aprender e gerar impacto. Também acolhe aqueles que se dispõem a participar ativamente dos núcleos e contribuir com a comunidade.'
       },
@@ -23,7 +25,7 @@ defineProps({
         id: 'porque-existimos',
         title: 'Porque existimos?',
         image: '/photos/landing/maria_eduarda.webp',
-        imageClass: 'object-[50%_20%] scale-125',
+        imageClass: 'object-[50%_28%] origin-[50%_22%] scale-150',
         alt: 'Jovem sorridente com visão de futuro',
         description:
           'O Nexa existe para desenvolver jovens engajados, fortalecendo sua jornada de amadurecimento pessoal e profissional. A rede conecta pessoas, gera oportunidades e oferece ferramentas para que os jovens saiam da zona de conforto e desenvolvam habilidades empreendedoras. Além disso, o Nexa busca fidelizar ex-alunos da JA. Mantendo viva a conexão entre rede e organização.'
